@@ -1,20 +1,23 @@
 import { useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router';
-import useAuth from './useAuth';
+import useAuth from './UseAuth';
+
 
 const axiosSecure = axios.create({
-    baseURL: "http://localhost:3000"
+    baseURL: "http://localhost:3000/"
 });
 
 const useAxiosSecure = () => {
     const navigate = useNavigate();
-    const { logOut } = useAuth();
+    // const{token} = use(AuthContext)
+    const { logOut, token } = useAuth();
+    // console.log("kmkvkxcvnjn", token)
 
     useEffect(() => {
         // Request Interceptor
         const requestInterceptor = axiosSecure.interceptors.request.use((config) => {
-            const token = localStorage.getItem('token');
+            // const token = localStorage.getItem('token');
             if (token) {
                 config.headers.authorization = `Bearer ${token}`;
             }
@@ -29,8 +32,8 @@ const useAxiosSecure = () => {
         }, async (error) => {
             const status = error.response ? error.response.status : null;
             if (status === 401 || status === 403) {
-                await logOut();
-                navigate('/login');
+                // await logOut();
+                // navigate('/loginPortal');
             }
             return Promise.reject(error);
         });
@@ -39,7 +42,7 @@ const useAxiosSecure = () => {
             axiosSecure.interceptors.request.eject(requestInterceptor);
             axiosSecure.interceptors.response.eject(responseInterceptor);
         };
-    }, [navigate, logOut]);
+    }, [navigate, logOut,token]);
 
     return axiosSecure;
 };

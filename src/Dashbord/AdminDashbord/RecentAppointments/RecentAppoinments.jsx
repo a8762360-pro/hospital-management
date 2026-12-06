@@ -7,7 +7,7 @@ const RecentAppoinments = () => {
     const axiosSecure = useAxiosSecure();
     const [ recentAppointments, setRecentAppointments ] = useState([]);
     useEffect(() => {
-        axiosSecure.get("/recentAppoinments")
+        axiosSecure.get("/appoinments")
             .then(res => setRecentAppointments(res.data))
             .catch(err => console.error("Error fetching appointments:", err));
     }, []);

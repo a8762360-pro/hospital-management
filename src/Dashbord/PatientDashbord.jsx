@@ -4,7 +4,7 @@ import { AuthContext } from "../AuthContext/AuthContext";
 import axios from "axios";
 import { FaTrash } from "react-icons/fa";
 import useAxiosSecure from "../hook/UseAxiosSeceure";
-
+ 
 
 const PatientDashbord = () => {
     const axiosSeceure = useAxiosSecure();

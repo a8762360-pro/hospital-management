@@ -2,18 +2,19 @@ import React, { useContext } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import axios from 'axios';
 import { AuthContext } from '../AuthContext/AuthContext';
+import { use } from 'react';
 
 const Login = () => {
+    
     const { role } = useParams();
     const navigate = useNavigate();
 
     console.log(role)
-    const { numberPassLogin, user, setUser } = useContext(AuthContext);
+    const { numberPassLogin, user, setUser,setToken } = useContext(AuthContext);
     console.log(user)
 
     const handleLogin = (e) => {
         e.preventDefault();
-
         const email = e.target.email.value;
         const password = e.target.password.value;
         console.log('login', email, password)
@@ -26,6 +27,7 @@ const Login = () => {
                     alert("Login successful")         
                     const token = result.user.accessToken;
                     localStorage.setItem("token", token)
+                    // setToken(token)
                 axios.get(`http://localhost:3000/users/${email}`)
                     .then(res => {
                         const dbUser = res.data
@@ -37,7 +39,7 @@ const Login = () => {
                         if (dbUser.role !== role) {
                             return alert("Wrong login portal");
                         }
-                        navigate("/")
+                        navigate("/");
 
                         setUser(dbUser)
                         e.target.reset();

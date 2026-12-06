@@ -15,7 +15,7 @@ const Register = () => {
 
         const name = form.name.value;
         const email = form.email.value;
-        const number = form.number.value;
+        const phone = form.number.value;
         const image = form.Image.value;
         const age = form.age.value;
         const gender = form.gender.value;
@@ -34,7 +34,7 @@ const Register = () => {
             const patientData = {
                 name,
                 email,
-                number,
+                phone,
                 password,
                 image,
                 age,
@@ -75,7 +75,7 @@ const Register = () => {
             const doctorData = {
                 name,
                 email,
-                number,
+                phone,
                 image,
                 age,
                 gender,
