@@ -11,7 +11,7 @@ const LoginPortal = () => {
                 {/* Body */}
                 <div className="px-8 pt-14">
 
-                    <h2 className="text-4xl font-bold text-center text-secondary">
+                    <h2 className="text-4xl font-bold text-center text-blue-900">
                         Login Portal
                     </h2>
 
@@ -57,7 +57,7 @@ const LoginPortal = () => {
                             Don't have an account?
                         </p>
 
-                        <NavLink to="/register" className="bg-white text-secondary px-14 py-4 rounded-full font-bold text-xl border-2 border-btn2 hover:bg-btn2 hover:text-white duration-300">
+                        <NavLink to="/register" className="bg-white text-blue-900 px-14 py-4 rounded-full font-bold text-xl border-2 border-btn2 hover:bg-btn2 hover:text-white duration-300">
                             Register
                         </NavLink>
 

@@ -38,7 +38,7 @@ const DoctorDetails = () => {
 
                     <div className="lg:col-span-2 p-10">
 
-                        <h1 className="text-4xl font-bold text-secondary">
+                        <h1 className="text-4xl font-bold text-blue-900">
                             {doctor.name}
                         </h1>
 
@@ -132,7 +132,7 @@ const DoctorDetails = () => {
 
             <div className="mt-16 bg-white rounded-xl shadow-lg p-10">
 
-                <h2 className="text-3xl font-bold text-secondary mb-5">
+                <h2 className="text-3xl font-bold text-blue-900 mb-5">
                     About Doctor
                 </h2>
 

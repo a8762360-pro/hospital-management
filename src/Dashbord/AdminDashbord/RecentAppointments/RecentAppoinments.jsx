@@ -13,7 +13,7 @@ const RecentAppoinments = () => {
     }, []);
     return (
         <div className="lg:col-span-2 bg-white rounded-xl shadow p-6">
-                            <h2 className="text-2xl font-bold text-secondary mb-6">
+                            <h2 className="text-2xl font-bold text-blue-900 mb-6">
                                 Recent Appointments
                             </h2>
         

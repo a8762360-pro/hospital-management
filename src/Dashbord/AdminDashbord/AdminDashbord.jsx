@@ -101,7 +101,7 @@ const AdminDashbord = () => {
             {/* Header */}
             <div className="flex justify-between items-center mb-10">
                 <div>
-                    <h1 className="text-4xl font-bold text-secondary">
+                    <h1 className="text-4xl font-bold text-blue-900">
                         Admin Dashboard
                     </h1>
                     <p className="text-gray-500 mt-2">
@@ -123,7 +123,7 @@ const AdminDashbord = () => {
                         <div className="flex justify-between items-center">
                             <div>
                                 <p className="text-gray-500">Total Doctors</p>
-                                <h2 className="text-4xl font-bold text-secondary mt-2">{DP.doctors}</h2>
+                                <h2 className="text-4xl font-bold text-blue-900 mt-2">{DP.doctors}</h2>
                             </div>
                             <div className="w-16 h-16 rounded-full bg-blue-100 flex justify-center items-center">
                                 <FaUserMd className="text-3xl text-blue-600" />
@@ -137,7 +137,7 @@ const AdminDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Patients</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">{DP.patients}</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">{DP.patients}</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-green-100 flex justify-center items-center">
                             <FaUsers className="text-3xl text-green-600" />
@@ -153,7 +153,7 @@ const AdminDashbord = () => {
                         <div className="flex justify-between items-center">
                             <div>
                                 <p className="text-gray-500">Appointments</p>
-                                <h2 className="text-4xl font-bold text-secondary mt-2">{appointments.length}</h2>
+                                <h2 className="text-4xl font-bold text-blue-900 mt-2">{appointments.length}</h2>
                             </div>
                             <div className="w-16 h-16 rounded-full bg-yellow-100 flex justify-center items-center">
                                 <FaCalendarCheck className="text-3xl text-yellow-600" />
@@ -166,7 +166,7 @@ const AdminDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Revenue</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">$52K</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">$52K</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-purple-100 flex justify-center items-center">
                             <FaMoneyBillWave className="text-3xl text-purple-600" />
@@ -183,7 +183,7 @@ const AdminDashbord = () => {
 
                 {/* Latest News */}
                 <div className="bg-white rounded-xl shadow p-6">
-                    <h2 className="text-2xl font-bold text-secondary mb-6">
+                    <h2 className="text-2xl font-bold text-blue-900 mb-6">
                         Latest News
                     </h2>
 

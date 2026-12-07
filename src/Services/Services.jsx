@@ -40,7 +40,7 @@ const Services = () => {
                     CARE YOU CAN TRUST
                 </p>
 
-                <h1 className="text-5xl font-bold text-secondary mt-3">
+                <h1 className="text-5xl font-bold text-blue-900 mt-3">
                     Our Services
                 </h1>
             </div>
@@ -70,7 +70,7 @@ const Services = () => {
 
                             {/* Content */}
                             <div className="pt-12 p-6">
-                                <h2 className="text-3xl font-bold text-secondary">
+                                <h2 className="text-3xl font-bold text-blue-900">
                                     {service.title}
                                 </h2>
 

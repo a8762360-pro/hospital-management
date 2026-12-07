@@ -26,7 +26,7 @@ const DoctorDashbord = () => {
             {/* Header */}
             <div className="flex justify-between items-center mb-10">
                 <div>
-                    <h1 className="text-4xl font-bold text-secondary">Doctor Dashboard</h1>
+                    <h1 className="text-4xl font-bold text-blue-900">Doctor Dashboard</h1>
                     <p className="text-gray-500 mt-2">Welcome back, Dr. {user.name}</p>
                 </div>
 
@@ -39,7 +39,7 @@ const DoctorDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Today's Patients</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">0</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">0</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-blue-100 flex justify-center items-center">
                             <FaUserInjured className="text-3xl text-blue-600" />
@@ -51,7 +51,7 @@ const DoctorDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Appointments</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">{appoinments.length}</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">{appoinments.length}</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-green-100 flex justify-center items-center">
                             <FaCalendarCheck className="text-3xl text-green-600" />
@@ -63,7 +63,7 @@ const DoctorDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Pending Reports</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">6</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">6</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-yellow-100 flex justify-center items-center">
                             <FaNotesMedical className="text-3xl text-yellow-600" />
@@ -75,7 +75,7 @@ const DoctorDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Working Hours</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">8h</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">8h</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-purple-100 flex justify-center items-center">
                             <FaClock className="text-3xl text-purple-600" />
@@ -89,7 +89,7 @@ const DoctorDashbord = () => {
 
                 {/* Today's Appointments */}
                 <div className="lg:col-span-2 bg-white rounded-xl shadow p-6">
-                    <h2 className="text-2xl font-bold text-secondary mb-6">Today's Appointments</h2>
+                    <h2 className="text-2xl font-bold text-blue-900 mb-6">Today's Appointments</h2>
 
                     <table className="table w-full">
                         <thead>
@@ -124,7 +124,7 @@ const DoctorDashbord = () => {
                     <div className="flex flex-col items-center">
                         <img src={user.image} alt="" className="w-28 h-28 rounded-full  " />
 
-                        <h2 className="text-2xl font-bold text-secondary mt-5">Dr.{user.name}</h2>
+                        <h2 className="text-2xl font-bold text-blue-900 mt-5">Dr.{user.name}</h2>
                         <p className="text-gray-500">Cardiology Specialist</p>
 
                         <div className="mt-8 w-full space-y-4">

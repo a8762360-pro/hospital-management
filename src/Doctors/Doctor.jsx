@@ -14,10 +14,10 @@ const Doctor = ({doctor}) => {
                 {/* Content */}
                 <div className="bg-btn1 text-center py-8 px-5">
 
-                    <h2 className="text-3xl font-bold text-secondary">{doctor.name}
+                    <h2 className="text-3xl font-bold text-blue-900">{doctor.name}
                     </h2>
 
-                    <p className="uppercase tracking-[3px] text-secondary mt-2 font-medium">
+                    <p className="uppercase tracking-[3px] text-blue-900 mt-2 font-medium">
                         {doctor.specialist}
                     </p>
 

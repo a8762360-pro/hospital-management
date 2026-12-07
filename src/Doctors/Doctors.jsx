@@ -40,7 +40,7 @@ const Doctors = () => {
 
     return (
         <div className="min-h-screen px-4 pb-16">
-            <h1 className="text-secondary py-10 lg:py-14 text-4xl lg:text-5xl text-center font-bold">
+            <h1 className="text-blue-900 py-10 lg:py-14 text-4xl lg:text-5xl text-center font-bold">
                 Our Doctors
             </h1>
 
@@ -49,7 +49,7 @@ const Doctors = () => {
                 <div className="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-100 px-5 py-3 text-sm text-slate-700">
                     <p>
                         Showing results for{' '}
-                        <span className="font-semibold text-secondary">"{search_query}"</span>{' '}
+                        <span className="font-semibold text-blue-900">"{search_query}"</span>{' '}
                         <span className="text-slate-500">({filtered_doctors.length} found)</span>
                     </p>
                     <button

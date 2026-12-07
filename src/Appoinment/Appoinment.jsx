@@ -53,7 +53,7 @@ const Appoinment = () => {
     }, [])
     return (
         <div>
-            <h1 className='text-secondary pb-5 text-5xl text-center font-bold'>Our Doctors</h1>
+            <h1 className='text-blue-900 pb-5 text-5xl text-center font-bold'>Our Doctors</h1>
 
             <section className="max-w-7xl mx-auto px-5 py-20">
 
@@ -61,7 +61,7 @@ const Appoinment = () => {
 
                     <div>
 
-                        <h2 className="text-5xl font-bold text-secondary">
+                        <h2 className="text-5xl font-bold text-blue-900">
                             Book an Appointment
                         </h2>
 
@@ -174,7 +174,7 @@ const Appoinment = () => {
                                 className="w-full bg-btn2 text-white placeholder:text-gray-300 border border-white/20 px-5 py-4 outline-none resize-none"
                             ></textarea>
 
-                            <button className="w-full py-4 bg-btn1 text-secondary font-bold hover:bg-primary hover:text-white duration-300">
+                            <button className="w-full py-4 bg-btn1 text-blue-900 font-bold hover:bg-primary hover:text-white duration-300">
                                 SUBMIT
                             </button>
 

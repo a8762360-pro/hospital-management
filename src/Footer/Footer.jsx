@@ -69,10 +69,10 @@ const Footer = () => {
                             <input
                                 type="email"
                                 placeholder="Enter your email address"
-                                className="bg-transparent px-4 py-3 w-full outline-none text-secondary placeholder:text-[#44517c]"
+                                className="bg-transparent px-4 py-3 w-full outline-none text-blue-900 placeholder:text-[#44517c]"
                             />
 
-                            <button className="px-5 text-secondary hover:bg-[#9fc0ff] duration-300">
+                            <button className="px-5 text-blue-900 hover:bg-[#9fc0ff] duration-300">
                                 <FaPaperPlane />
                             </button>
 
@@ -91,21 +91,21 @@ const Footer = () => {
 
                         <a
                             href="#"
-                            className="w-9 h-9 rounded-full bg-btn1 text-secondary flex items-center justify-center hover:scale-110 duration-300"
+                            className="w-9 h-9 rounded-full bg-btn1 text-blue-900 flex items-center justify-center hover:scale-110 duration-300"
                         >
                             <FaLinkedinIn />
                         </a>
 
                         <a
                             href="#"
-                            className="w-9 h-9 rounded-full bg-btn1 text-secondary flex items-center justify-center hover:scale-110 duration-300"
+                            className="w-9 h-9 rounded-full bg-btn1 text-blue-900 flex items-center justify-center hover:scale-110 duration-300"
                         >
                             <FaFacebookF />
                         </a>
 
                         <a
                             href="#"
-                            className="w-9 h-9 rounded-full bg-btn1 text-secondary flex items-center justify-center hover:scale-110 duration-300"
+                            className="w-9 h-9 rounded-full bg-btn1 text-blue-900 flex items-center justify-center hover:scale-110 duration-300"
                         >
                             <FaInstagram />
                         </a>

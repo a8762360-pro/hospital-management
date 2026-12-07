@@ -26,7 +26,7 @@ const PatientDashbord = () => {
             {/* Header */}
             <div className="flex justify-between items-center mb-10">
                 <div>
-                    <h1 className="text-4xl font-bold text-secondary">Patient Dashboard</h1>
+                    <h1 className="text-4xl font-bold text-blue-900">Patient Dashboard</h1>
                     <p className="text-gray-500 mt-2">Welcome back, <span className="font-bold text-black uppercase">{user.name} </span></p>
                 </div>
 
@@ -40,7 +40,7 @@ const PatientDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Appointments</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">{appointments.length}</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">{appointments.length}</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-blue-100 flex justify-center items-center"><FaCalendarCheck className="text-3xl text-blue-600" /></div>
                     </div>
@@ -50,7 +50,7 @@ const PatientDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Prescriptions</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">5</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">5</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-green-100 flex justify-center items-center"><FaNotesMedical className="text-3xl text-green-600" /></div>
                     </div>
@@ -60,7 +60,7 @@ const PatientDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Medical Reports</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">3</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">3</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-yellow-100 flex justify-center items-center"><FaFileMedical className="text-3xl text-yellow-600" /></div>
                     </div>
@@ -70,7 +70,7 @@ const PatientDashbord = () => {
                     <div className="flex justify-between items-center">
                         <div>
                             <p className="text-gray-500">Pending Bills</p>
-                            <h2 className="text-4xl font-bold text-secondary mt-2">25000</h2>
+                            <h2 className="text-4xl font-bold text-blue-900 mt-2">25000</h2>
                         </div>
                         <div className="w-16 h-16 rounded-full bg-red-100 flex justify-center items-center"><FaClock className="text-3xl text-red-600" /></div>
                     </div>
@@ -83,7 +83,7 @@ const PatientDashbord = () => {
 
                 {/* Appointment Table */}
                 <div className="lg:col-span-2 bg-white rounded-xl shadow p-6">
-                    <h2 className="text-2xl font-bold text-secondary mb-6">My Appointments</h2>
+                    <h2 className="text-2xl font-bold text-blue-900 mb-6">My Appointments</h2>
 
                     <table className="table w-full">
                         <thead>
@@ -117,7 +117,7 @@ const PatientDashbord = () => {
                         <img src={user.image || 'https://i1.sndcdn.com/avatars-yOlevbPJzMuZHSRS-JnWhRQ-t1080x1080.jpg'
                         } alt="" className="w-28 h-28 rounded-full border border-blue-100" />
 
-                        <h2 className="text-2xl font-bold text-secondary mt-5">{user.name}</h2>
+                        <h2 className="text-2xl font-bold text-blue-900 mt-5">{user.name}</h2>
                         <p className="text-gray-500">{user.role}</p>
 
                         <div className="mt-8 w-full space-y-4">

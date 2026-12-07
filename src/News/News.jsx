@@ -21,7 +21,7 @@ const News = () => {
     }, []);
     return (
         <div className="max-w-7xl mx-auto px-5 py-2">
-            <h1 className='text-4xl text-center font-bold text-secondary pb-3'>News</h1>
+            <h1 className='text-4xl text-center font-bold text-blue-900 pb-3'>News</h1>
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
 
                 <div className="lg:col-span-3 max-w-3xl ">
@@ -65,7 +65,7 @@ const News = () => {
                                 </div>
 
                                 {/* Title */}
-                                <h2 className="mt-4 text-4xl font-bold text-secondary leading-tight">
+                                <h2 className="mt-4 text-4xl font-bold text-blue-900 leading-tight">
                                     {news.title}
                                 </h2>
 
@@ -75,7 +75,7 @@ const News = () => {
                                 </p>
 
                                 {/* Button */}
-                                <button className="mt-8 px-8 py-3 rounded-full bg-btn1 text-secondary font-semibold hover:bg-primary hover:text-white duration-300">
+                                <button className="mt-8 px-8 py-3 rounded-full bg-btn1 text-blue-900 font-semibold hover:bg-primary hover:text-white duration-300">
                                     Read More →
                                 </button>
 
@@ -97,7 +97,7 @@ const News = () => {
                         <FiSearch className="text-2xl text-white" />
                     </div>
                     {/* Recent Posts */}
-                    <h2 className="text-4xl font-bold text-secondary mb-6">
+                    <h2 className="text-4xl font-bold text-blue-900 mb-6">
                         Recent Posts
                     </h2>
 
@@ -132,7 +132,7 @@ const News = () => {
                         }
                     </div>
                     {/* Categories */}
-                    <h2 className="text-4xl font-bold text-secondary mb-8">
+                    <h2 className="text-4xl font-bold text-blue-900 mb-8">
                         Categories
                     </h2>
 
@@ -145,7 +145,7 @@ const News = () => {
                                     className="flex justify-between items-center"
                                 >
 
-                                    <span className="tex text-secondary">
+                                    <span className="tex text-blue-900">
                                         {category.name}
                                     </span>
 

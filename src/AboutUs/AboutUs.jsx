@@ -35,7 +35,7 @@ const AboutUs = () => {
 
     return (
         <div className=''>
-            <h1 className='text-secondary p-3  lg:p-8 text-5xl text-center'>About Hospital</h1>
+            <h1 className='text-blue-900 p-3  lg:p-8 text-5xl text-center'>About Hospital</h1>
             <section className="max-w-7xl  mx-auto px-5 lg:px-10 py-20">
                 <div className="grid lg:grid-cols-2 gap-12 items-center">
 
@@ -55,7 +55,7 @@ const AboutUs = () => {
                             Welcome To MEDIN General Hospital
                         </p>
 
-                        <h2 className="text-4xl lg:text-6xl font-bold text-secondary leading-tight mb-8">
+                        <h2 className="text-4xl lg:text-6xl font-bold text-blue-900 leading-tight mb-8">
                             Best Care for Your <br /> Good Health
                         </h2>
 
@@ -248,10 +248,10 @@ const AboutUs = () => {
                             {/* Content */}
                             <div className="bg-[#BFD2F8] text-center py-8 px-5">
 
-                                <h2 className="text-3xl font-bold text-secondary">{doctor.name}
+                                <h2 className="text-3xl font-bold text-blue-900">{doctor.name}
                                 </h2>
 
-                                <p className="uppercase tracking-[3px] text-secondary mt-2 font-medium">
+                                <p className="uppercase tracking-[3px] text-blue-900 mt-2 font-medium">
                                     {doctor.specialist}
                                 </p>
 
@@ -324,7 +324,7 @@ const AboutUs = () => {
                                         By {news.author}
                                     </p>
 
-                                    <h2 className="text-2xl font-semibold text-secondary leading-snug">
+                                    <h2 className="text-2xl font-semibold text-blue-900 leading-snug">
                                         {news.title}
                                     </h2>
                                 </div>
@@ -356,14 +356,14 @@ const AboutUs = () => {
                         GET IN TOUCH
                     </p>
 
-                    <h2 className="text-5xl font-bold text-secondary mt-2">
+                    <h2 className="text-5xl font-bold text-blue-900 mt-2">
                         Contact
                     </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-                    <div className="bg-btn1 rounded-md p-8 text-secondary hover:bg-btn2 hover:text-white duration-300">
+                    <div className="bg-btn1 rounded-md p-8 text-blue-900 hover:bg-btn2 hover:text-white duration-300">
                         <FiPhoneCall size={34} />
                         <h2 className="font-bold text-xl mt-6 mb-5">
                             EMERGENCY
@@ -372,7 +372,7 @@ const AboutUs = () => {
                         <p>01887873792</p>
                     </div>
 
-                    <div className="bg-btn1 rounded-md p-8 text-secondary hover:bg-btn2 hover:text-white duration-300">
+                    <div className="bg-btn1 rounded-md p-8 text-blue-900 hover:bg-btn2 hover:text-white duration-300">
 
                         <FiMapPin size={34} />
 
@@ -385,7 +385,7 @@ const AboutUs = () => {
 
                     </div>
 
-                    <div className="bg-btn1  duration-300bg-[#BFD2F8] rounded-md p-8 text-secondary hover:bg-btn2 hover:text-white duration-300">
+                    <div className="bg-btn1  duration-300bg-[#BFD2F8] rounded-md p-8 text-blue-900 hover:bg-btn2 hover:text-white duration-300">
 
                         <FiMail size={34} />
 
@@ -399,7 +399,7 @@ const AboutUs = () => {
                     </div>
 
                     {/* Working Hours */}
-                    <div className="bg-btn1  text-secondary hover:bg-btn2 hover:text-white duration-300bg-[#BFD2F8] rounded-md p-8   duration-300">
+                    <div className="bg-btn1  text-blue-900 hover:bg-btn2 hover:text-white duration-300bg-[#BFD2F8] rounded-md p-8   duration-300">
 
                         <FiClock size={34} />
 

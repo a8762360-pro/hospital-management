@@ -155,7 +155,7 @@ const NavBar = () => {
                         ) : (
                             <NavLink
                                 to="/loginPortal"
-                                className="hidden rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-secondary transition hover:bg-btn3 hover:text-white lg:block"
+                                className="hidden rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-blue-900 transition hover:bg-btn3 hover:text-white lg:block"
                             >
                                 Login
                             </NavLink>
@@ -279,7 +279,7 @@ const NavBar = () => {
                                     <NavLink
                                         to="/loginPortal"
                                         onClick={closeMenu}
-                                        className="rounded-xl bg-white px-4 py-3 text-center font-semibold text-secondary transition hover:bg-btn3 hover:text-white"
+                                        className="rounded-xl bg-white px-4 py-3 text-center font-semibold text-blue-900 transition hover:bg-btn3 hover:text-white"
                                     >
                                         Login
                                     </NavLink>
