@@ -4,10 +4,10 @@ import UseAuth from '../hook/UseAuth';
 import useAxiosSecure from '../hook/UseAxiosSeceure';
 
 const ChatbotWidget = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [input, setInput] = useState('');
-    const [loading, setLoading] = useState(false);
-    const [messages, setMessages] = useState([
+    const [ isOpen, setIsOpen ] = useState(false);
+    const [ input, setInput ] = useState('');
+    const [ loading, setLoading ] = useState(false);
+    const [ messages, setMessages ] = useState([
         {
             senderEmail: 'medin-ai',
             sms: 'Hello! How can I help you with MEDIN Hospital services today?',
@@ -22,7 +22,6 @@ const ChatbotWidget = () => {
 
     const chatId = user?.name && user?.phone ? `ai${user.name}${user.phone}` : null;
 
-    // ডাটাবেজ থেকে পুরনো মেসেজ লোড করা
     useEffect(() => {
         if (!chatId || !axiosSecure) return;
 
@@ -37,12 +36,12 @@ const ChatbotWidget = () => {
             .catch((err) => {
                 console.error('Failed to load chat history:', err);
             });
-    }, [chatId, axiosSecure]);
+    }, [ chatId, axiosSecure ]);
 
     // নতুন মেসেজ এলে নিচে স্ক্রল করা
     useEffect(() => {
         bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [messages, loading, isOpen]);
+    }, [ messages, loading, isOpen ]);
 
     const formatTime = (isoString) => {
         if (!isoString) return '';
@@ -65,7 +64,7 @@ const ChatbotWidget = () => {
             timestamp: new Date().toISOString()
         };
 
-        setMessages((prev) => [...prev, optimisticUserMsg]);
+        setMessages((prev) => [ ...prev, optimisticUserMsg ]);
         setLoading(true);
 
         try {
@@ -81,7 +80,7 @@ const ChatbotWidget = () => {
                     sms: res.data.reply,
                     timestamp: new Date().toISOString()
                 };
-                setMessages((prev) => [...prev, botMsg]);
+                setMessages((prev) => [ ...prev, botMsg ]);
             }
         } catch (error) {
             console.error('Chat Error:', error);
@@ -99,7 +98,7 @@ const ChatbotWidget = () => {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-50">
+        <div className="fixed bottom-16 right-6 z-50">
             {isOpen && (
                 <div className="w-80 sm:w-96 h-[460px] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
                     {/* Header */}
@@ -134,20 +133,18 @@ const ChatbotWidget = () => {
                             return (
                                 <div
                                     key={index}
-                                    className={`flex flex-col max-w-[82%] ${
-                                        isBot ? 'mr-auto items-start' : 'ml-auto items-end'
-                                    }`}
+                                    className={`flex flex-col max-w-[82%] ${isBot ? 'mr-auto items-start' : 'ml-auto items-end'
+                                        }`}
                                 >
                                     {/* <span className="text-[10px] text-slate-400 mb-1 px-1">
                                         {isBot ? 'MEDIN AI' : 'You'}
                                     </span> */}
 
                                     <div
-                                        className={`px-3.5 py-2.5 rounded-2xl leading-relaxed shadow-sm whitespace-pre-line ${
-                                            isBot
+                                        className={`px-3.5 py-2.5 rounded-2xl leading-relaxed shadow-sm whitespace-pre-line ${isBot
                                                 ? 'bg-white text-slate-800 border border-slate-200/90 rounded-tl-xs'
                                                 : 'bg-blue-600 text-white rounded-tr-xs'
-                                        }`}
+                                            }`}
                                     >
                                         {msg.sms}
                                     </div>

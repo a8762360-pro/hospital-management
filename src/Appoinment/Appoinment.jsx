@@ -9,7 +9,8 @@ import useAxiosSecure from '../hook/UseAxiosSeceure';
 
 const Appoinment = () => {
     const { user } = use(AuthContext);
-    const [ doctors, setDoctors ] = useState([]);
+    const [ doctors, set_doctors ] = useState([]);
+    const [ all_doctors, set_all_doctors ] = useState([]);
     const doctorData = (id) => {
         console.log(id)
     }
@@ -28,10 +29,19 @@ const Appoinment = () => {
         const gender = e.target.gender.value;
         const doctor = e.target.doctor.value;
         const department = e.target.department.value;
-        console.log(name, email, number, date, message, time, gender, doctor, department)
+        console.log(name, email, number, date, message, time, gender, doctor, department);
+
         const newAppinment = {
             name, email, number, date, message, time, gender, doctor, department, status
         }
+
+        const selectedDateTime = new Date(`${newAppinment.date} ${newAppinment.time}`);
+
+        if (selectedDateTime < new Date()) {
+            alert("Date or time is invalid");
+            return;
+        }
+
         axiosSeceure.post('http://localhost:3000/appoinments', newAppinment)
             .then(result => {
                 console.log(result.data);
@@ -45,7 +55,7 @@ const Appoinment = () => {
         axiosSeceure.get('http://localhost:3000/doctors')
             .then(result => {
                 console.log(result.data);
-                setDoctors(result.data);
+                set_all_doctors(result.data);
             })
             .catch(err => {
                 console.log(err)
@@ -76,16 +86,17 @@ const Appoinment = () => {
                             <div className="grid md:grid-cols-2">
 
                                 <input name='name'
+                                    required
                                     type="text"
                                     placeholder="Patient Name"
                                     className="bg-btn2 text-white placeholder:text-gray-300 border border-white/20 px-5 py-4 outline-none"
                                 />
 
                                 <div className="relative">
-                                    <select name='gender' className="w-full appearance-none bg-btn2 text-white border border-white/20 px-5 py-4 outline-none">
-                                        <option>Gender</option>
-                                        <option>Male</option>
-                                        <option>Female</option>
+                                    <select name='gender' required className="w-full appearance-none bg-btn2 text-white border border-white/20 px-5 py-4 outline-none">
+                                        <option value="">Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
                                     </select>
 
                                     <FaChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 text-white pointer-events-none" />
@@ -96,12 +107,14 @@ const Appoinment = () => {
                             <div className="grid md:grid-cols-2">
 
                                 <input name='email'
+                                    required
                                     type="email"
                                     placeholder="Email" defaultValue={user.email} readOnly
                                     className="bg-btn2 text-white placeholder:text-gray-300 border border-white/20 px-5 py-4 outline-none"
                                 />
 
                                 <input name='number'
+                                    required
                                     type="number"
                                     placeholder="Phone"
                                     className="bg-btn2 text-white placeholder:text-gray-300 border border-white/20 px-5 py-4 outline-none"
@@ -113,17 +126,18 @@ const Appoinment = () => {
                             <div className="grid md:grid-cols-2">
 
                                 <input name='date'
+                                    required
                                     type="date"
                                     className="bg-btn2 text-white border border-white/20 px-5 py-4 outline-none"
                                 />
 
                                 <div className="relative">
-                                    <select name='time' className="w-full appearance-none bg-btn2 text-white border border-white/20 px-5 py-4 outline-none">
-                                        <option className='bg-yellow-100 text-black'>Time</option>
-                                        <option className='bg-yellow-100 text-black'>09:00 AM</option>
-                                        <option className='bg-yellow-100 text-black'>10:00 AM</option>
-                                        <option className='bg-yellow-100 text-black'>11:00 AM</option>
-                                        <option className='bg-yellow-100 text-black'>12:00 PM</option>
+                                    <select name='time' required className="w-full appearance-none bg-btn2 text-white border border-white/20 px-5 py-4 outline-none">
+                                        <option value="" className='bg-yellow-100 text-black'>Time</option>
+                                        <option value="09:00 am" className='bg-yellow-100 text-black'>09:00 AM</option>
+                                        <option value="10:00 am" className='bg-yellow-100 text-black'>10:00 AM</option>
+                                        <option value="11:00 am" className='bg-yellow-100 text-black'>11:00 AM</option>
+                                        <option value="12:00 pm" className='bg-yellow-100 text-black'>12:00 PM</option>
                                     </select>
 
                                     <FaChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 text-white pointer-events-none" />
@@ -134,16 +148,16 @@ const Appoinment = () => {
                             <div className="grid md:grid-cols-2">
 
                                 <div className="relative">
-                                    {/* onChange ইভেন্টটি এখানে <select> ট্যাগে দিন */}
                                     <select
+                                        required
                                         name='doctor'
-                                        onChange={(e) => setDoctors(e.target.value)}
+                                        onChange={(e) => set_doctors(e.target.value)}
                                         className="w-full appearance-none bg-btn2 text-white border border-white/20 px-5 py-4 outline-none"
                                     >
                                         <option className=']' value="">Select Doctor</option>
 
                                         {
-                                            doctors?.map((d, index) => (
+                                            all_doctors?.map((d, index) => (
                                                 <option className='bg-yellow-100 text-black' key={d._id || index} value={d.name}>
                                                     {d.name}
                                                 </option>
@@ -155,12 +169,12 @@ const Appoinment = () => {
                                 </div>
 
                                 <div className="relative">
-                                    <select name='department' className="w-full appearance-none bg-btn2 text-white border border-white/20 px-5 py-4 outline-none">
-                                        <option className='bg-yellow-100 text-black'>Department</option>
-                                        <option className='bg-yellow-100 text-black'>Cardiology</option>
-                                        <option className='bg-yellow-100 text-black'>Neurology</option>
-                                        <option className='bg-yellow-100 text-black'>Dental</option>
-                                        <option className='bg-yellow-100 text-black'>Orthopedic</option>
+                                    <select name='department' required className="w-full appearance-none bg-btn2 text-white border border-white/20 px-5 py-4 outline-none">
+                                        <option value="" className='bg-yellow-100 text-black' >Department</option>
+                                        <option value="cardiology" className='bg-yellow-100 text-black'>Cardiology</option>
+                                        <option value="neurology" className='bg-yellow-100 text-black'>Neurology</option>
+                                        <option value="dental" className='bg-yellow-100 text-black'>Dental</option>
+                                        <option value="orthopedic" className='bg-yellow-100 text-black'>Orthopedic</option>
                                     </select>
 
                                     <FaChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 text-white pointer-events-none" />
@@ -201,7 +215,7 @@ const Appoinment = () => {
                             ].map(([ day, time ]) => (
                                 <div
                                     key={day}
-                                    className="flex items-center justify-between border-b border-white/20 pb-3"
+                                    className="grid grid-cols-3 items-center justify-between border-b border-white/20 pb-3"
                                 >
                                     <span>{day}</span>
 

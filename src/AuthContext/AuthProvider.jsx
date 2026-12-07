@@ -8,7 +8,7 @@ const AuthProvider = ({ children }) => {
     // const [ user, setUser ] = useState(null);
     const [ user, setUser ] = useState(null);
     const [token, setToken] = useState("");
-    console.log("token j", token)
+    // console.log("token j", token)
 
     const [ loading, setLoading ] = useState(true)
     const createUser = (email, password) => {
@@ -30,7 +30,7 @@ const AuthProvider = ({ children }) => {
 
             if (currentUser) {
                 const idToken = await getIdToken(currentUser);
-                console.log("idToken",idToken)
+                // console.log("idToken",idToken)
                 setToken(idToken)
                 const res = await axios.get(
                     `http://localhost:3000/users/${currentUser.email}`,

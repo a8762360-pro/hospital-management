@@ -1,4 +1,4 @@
-import { useLoaderData } from "react-router";
+import { useLoaderData, useLocation, useParams } from "react-router";
 import {
     FaFacebookF,
     FaInstagram,
@@ -14,7 +14,10 @@ import {
 } from "react-icons/fa";
 
 const DoctorDetails = () => {
-    const doctor = useLoaderData();
+    const location = useLocation();
+    const {state} = useLocation();
+    const {id} = useParams();
+    const doctor = location.state?.select_doctor
     console.log(doctor)
 
     return (
@@ -28,8 +31,8 @@ const DoctorDetails = () => {
 
                     <div>
                         <img
-                            src={doctor.image}
-                            alt={doctor.name}
+                            src={doctor?.image}
+                            alt={doctor?.name}
                             className="w-full h-full object-cover"
                         />
                     </div>
@@ -39,58 +42,58 @@ const DoctorDetails = () => {
                     <div className="lg:col-span-2 p-10">
 
                         <h1 className="text-4xl font-bold text-blue-900">
-                            {doctor.name}
+                            {doctor?.name}
                         </h1>
 
                         <p className="text-primary uppercase tracking-[3px] mt-2">
-                            {doctor.specialist}
+                            {doctor?.specialist}
                         </p>
 
                         <div className="grid md:grid-cols-2 gap-5 mt-10">
 
                             <div className="flex items-center gap-3">
                                 <FaBuilding className="text-primary" />
-                                <span>{doctor.department}</span>
+                                <span>{doctor?.department}</span>
                             </div>
 
                             <div className="flex items-center gap-3">
                                 <FaGraduationCap className="text-primary" />
-                                <span>{doctor.education}</span>
+                                <span>{doctor?.degree}</span>
                             </div>
 
                             <div className="flex items-center gap-3">
                                 <FaBriefcaseMedical className="text-primary" />
-                                <span>{doctor.experience} Experience</span>
+                                <span>{doctor?.experience} Experience</span>
                             </div>
 
                             <div className="flex items-center gap-3">
                                 <FaMoneyBillWave className="text-primary" />
-                                <span>${doctor.consultationFee}</span>
+                                <span>${doctor?.consultationFee}</span>
                             </div>
 
                             <div className="flex items-center gap-3">
                                 <FaBuilding className="text-primary" />
-                                <span>Room {doctor.roomNumber}</span>
+                                <span>Room {doctor?.roomNumber}</span>
                             </div>
 
                             <div className="flex items-center gap-3">
                                 <FaCalendarAlt className="text-primary" />
-                                <span>{doctor.availableDays}</span>
+                                <span>{doctor?.availableDays}</span>
                             </div>
 
                             <div className="flex items-center gap-3">
                                 <FaClock className="text-primary" />
-                                <span>{doctor.availableTime}</span>
+                                <span>{doctor?.availableTime}</span>
                             </div>
 
                             <div className="flex items-center gap-3">
                                 <FaPhoneAlt className="text-primary" />
-                                <span>{doctor.phone}</span>
+                                <span>{doctor?.number}</span>
                             </div>
 
                             <div className="flex items-center gap-3">
                                 <FaEnvelope className="text-primary" />
-                                <span>{doctor.email}</span>
+                                <span>{doctor?.email}</span>
                             </div>
 
                         </div>
@@ -98,21 +101,21 @@ const DoctorDetails = () => {
                         <div className="flex gap-4 mt-10">
 
                             <a
-                                href={doctor.facebook}
+                                href={doctor?.facebook}
                                 className="w-12 h-12 rounded-full bg-blue-900 text-white flex justify-center items-center hover:bg-primary duration-300"
                             >
                                 <FaFacebookF />
                             </a>
 
                             <a
-                                href={doctor.linkedin}
+                                href={doctor?.linkedin}
                                 className="w-12 h-12 rounded-full bg-blue-900 text-white flex justify-center items-center hover:bg-primary duration-300"
                             >
                                 <FaLinkedinIn />
                             </a>
 
                             <a
-                                href={doctor.instagram}
+                                href={doctor?.instagram}
                                 className="w-12 h-12 rounded-full bg-blue-900 text-white flex justify-center items-center hover:bg-primary duration-300"
                             >
                                 <FaInstagram />
@@ -137,9 +140,9 @@ const DoctorDetails = () => {
                 </h2>
 
                 <p className="text-gray-600 leading-8">
-                    {doctor.name} is one of the leading specialists in the
-                    {` ${doctor.department} `}
-                    department. With {doctor.experience} of professional experience,
+                    {doctor?.name} is one of the leading specialists in the
+                    {` ${doctor?.department} `}
+                    department. With {doctor?.experience} of professional experience,
                     the doctor is committed to providing compassionate, personalized,
                     and evidence-based healthcare. Patients appreciate the doctor's
                     expertise, dedication, and friendly approach to treatment.

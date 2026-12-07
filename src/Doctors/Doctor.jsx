@@ -1,11 +1,18 @@
 import React from 'react';
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 
-const Doctor = ({doctor}) => {
+const Doctor = ({ doctor }) => {
+    const navigate = useNavigate();
+    const navigate_doctor_detailes = () => {
+        navigate(`/doctorDetails/${doctor._id}`, {
+            state: { select_doctor: doctor }
+        })
+    }
+
     return (
         <div>
-            <div key={doctor._id} className="carousel-item rounded-md overflow-hidden flex flex-col m-5 shadow-md hover:shadow-2xl duration-300 bg-white">
+            <div key={doctor._id} className="carousel-item h-150 rounded-md overflow-hidden flex flex-col m-5 shadow-md hover:shadow-2xl duration-300 bg-white">
 
                 {/* Doctor Image */}
                 <img src={doctor.image} alt={doctor.name} className="w-full  object-cover"
@@ -51,9 +58,9 @@ const Doctor = ({doctor}) => {
                 </div>
 
                 {/* Button */}
-                <NavLink to={`/doctorDetails/${doctor._id}`} className="w-full text-center bg-btn2 text-white py-4 text-lg hover:bg-primary duration-300">
+                <button onClick={navigate_doctor_detailes} className="w-full text-center bg-btn2 text-white py-4 text-lg hover:bg-primary duration-300">
                     View Profile
-                </NavLink>
+                </button>
 
             </div>
         </div>
