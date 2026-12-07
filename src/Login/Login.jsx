@@ -48,6 +48,35 @@ const Login = () => {
                         });
                 }
 
+                else {
+                    axios
+                        .get(`http://localhost:3000/users/${email}`)
+                        .then((res) => {
+                            const dbUser = res.data;
+
+                            if (!dbUser) {
+                                alert("User not found in database");
+                                return;
+                            }
+
+                            if (role && dbUser.role !== role) {
+                                alert("Wrong login portal");
+                                return;
+                            }
+
+                            localStorage.setItem("token", token);
+                            if (setToken) setToken(token);
+                            setUser(dbUser);
+                            alert("Login successful");
+                            e.target.reset();
+                            navigate("/");
+                        })
+                        .catch((err) => {
+                            console.error(err);
+                            alert("Failed to verify user role");
+                        });
+                }
+
 
             })
             .catch((err) => {
