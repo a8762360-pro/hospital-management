@@ -99,28 +99,28 @@ const DoctorDetails = () => {
 
                             <a
                                 href={doctor.facebook}
-                                className="w-12 h-12 rounded-full bg-secondary text-white flex justify-center items-center hover:bg-primary duration-300"
+                                className="w-12 h-12 rounded-full bg-blue-900 text-white flex justify-center items-center hover:bg-primary duration-300"
                             >
                                 <FaFacebookF />
                             </a>
 
                             <a
                                 href={doctor.linkedin}
-                                className="w-12 h-12 rounded-full bg-secondary text-white flex justify-center items-center hover:bg-primary duration-300"
+                                className="w-12 h-12 rounded-full bg-blue-900 text-white flex justify-center items-center hover:bg-primary duration-300"
                             >
                                 <FaLinkedinIn />
                             </a>
 
                             <a
                                 href={doctor.instagram}
-                                className="w-12 h-12 rounded-full bg-secondary text-white flex justify-center items-center hover:bg-primary duration-300"
+                                className="w-12 h-12 rounded-full bg-blue-900 text-white flex justify-center items-center hover:bg-primary duration-300"
                             >
                                 <FaInstagram />
                             </a>
 
                         </div>
 
-                        <button className="btn bg-primary hover:bg-secondary text-white mt-10 px-10">
+                        <button className="btn bg-primary hover:bg-blue-900 text-white mt-10 px-10">
                             Book Appointment
                         </button>
 

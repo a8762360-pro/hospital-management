@@ -71,7 +71,7 @@ const NavBar = () => {
         }`;
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-secondary text-white shadow-md">
+        <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-blue-900 text-white shadow-md">
 
             <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
