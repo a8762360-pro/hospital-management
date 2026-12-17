@@ -33,7 +33,7 @@ const AuthProvider = ({ children }) => {
                 // console.log("idToken",idToken)
                 setToken(idToken)
                 const res = await axios.get(
-                    `http://localhost:3000/users/${currentUser.email}`,
+                    `https://medinhospital.vercel.app/users/${currentUser.email}`,
                     {
                         headers: {
                             authorization: `Bearer ${idToken}`

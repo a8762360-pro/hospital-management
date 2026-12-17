@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import Doctor from './Doctor';
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
 
 const Doctors = () => {
     const [doctors, setDoctors] = useState([]);
@@ -12,7 +13,7 @@ const Doctors = () => {
 
     useEffect(() => {
         setLoading(true);
-        axios.get("http://localhost:3000/doctors")
+        axios.get("https://medinhospital.vercel.app/doctors")
             .then((result) => {
                 setDoctors(Array.isArray(result.data) ? result.data : []);
             })
@@ -43,6 +44,62 @@ const Doctors = () => {
             <h1 className="text-blue-900 py-10 lg:py-14 text-4xl lg:text-5xl text-center font-bold">
                 Our Doctors
             </h1>
+             <div className="carousel carousel-center h-50 w-30 my-4 lg:my-10 rounded-box max-w-5xl mx-auto flex">
+                            {
+                                doctors.map(doctor =>
+                                    <div key={doctor._id} className="carousel-item rounded-md overflow-hidden flex flex-col m- shadow-md hover:shadow-2xl duration-300 bg-white">
+            
+                                        {/* Doctor Image */}
+                                        <img src={doctor.image} alt={doctor.name} className="w-full h-[320px] object-cover"
+                                        />
+            
+                                        {/* Content */}
+                                        <div className="bg-[#BFD2F8] text-center py px-5">
+            
+                                            <h2 className="text-3xl font-bold text-blue-900">{doctor.name}
+                                            </h2>
+            
+                                            <p className="uppercase tracking-[3px] text-blue-900 mt-2 font-medium">
+                                                {doctor.specialist}
+                                            </p>
+            
+                                            <div className="flex justify-center gap-4 mt-7">
+            
+                                                <a
+                                                    href={doctor.linkedin}
+                                                    target="_blank"
+                                                    className="w-11 h-11 rounded-full bg-[#1F2B6C] flex items-center justify-center text-white hover:bg-primary duration-300"
+                                                >
+                                                    <FaLinkedinIn />
+                                                </a>
+            
+                                                <a
+                                                    href={doctor.facebook}
+                                                    target="_blank"
+                                                    className="w-11 h-11 rounded-full bg-[#1F2B6C] flex items-center justify-center text-white hover:bg-primary duration-300"
+                                                >
+                                                    <FaFacebookF/>
+                                                </a>
+            
+                                                <a
+                                                    href={doctor.instagram}
+                                                    target="_blank"
+                                                    className="w-11 h-11 rounded-full bg-[#1F2B6C] flex items-center justify-center text-white hover:bg-primary duration-300"
+                                                >
+                                                    <FaInstagram />
+                                                </a>
+            
+                                            </div>
+                                        </div>
+            
+                                        {/* Button */}
+                                        <button className="w-full bg-[#1F2B6C] text-white py-4 text-lg hover:bg-primary duration-300">
+                                            View Profile
+                                        </button>
+                                    </div>)
+                            }
+                        </div>
+            
 
             {/* Active Search Query Indicator */}
             {search_query.trim() && (

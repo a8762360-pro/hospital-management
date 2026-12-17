@@ -14,7 +14,7 @@ const PatientDashbord = () => {
     console.log(user.image)
 
     useEffect(() => {
-        axiosSeceure.get(`http://localhost:3000/appoinments/${user.email}`)
+        axiosSeceure.get(`https://medinhospital.vercel.app/appoinments/${user.email}`)
             .then(res => {
                 console.log(res.data)
                 setAppoinments(res.data)

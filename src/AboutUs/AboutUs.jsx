@@ -16,17 +16,17 @@ const AboutUs = () => {
 
     console.log(services)
     useEffect(() => {
-        axios.get('http://localhost:3000/services')
+        axios.get('https://medinhospital.vercel.app/services')
             .then(result => {
                 setServices(result.data)
 
             })
-        axios.get('http://localhost:3000/doctors')
+        axios.get('https://medinhospital.vercel.app/doctors')
             .then(result => {
                 setDoctors(result.data);
                 console.log(result.data)
             })
-        axios.get('http://localhost:3000/news')
+        axios.get('https://medinhospital.vercel.app/news')
             .then(result => {
                 setNewses(result.data);
                 console.log(result.data)
@@ -288,131 +288,12 @@ const AboutUs = () => {
                             <button className="w-full bg-[#1F2B6C] text-white py-4 text-lg hover:bg-primary duration-300">
                                 View Profile
                             </button>
-
                         </div>)
                 }
-
             </div>
 
-            {/* newa */}
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-5 max-w-7xl mx-auto my-10'>
-                {
-                    newses.map(news =>
-                        <div key={news._id} className="flex flex-col md:flex-row lg:flex-row bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl duration-300">
 
-                            {/* Image */}
-                            <div className="md:w-44 lg:w-48">
-                                <img
-                                    src={news.image}
-                                    alt={news.title}
-                                    className="w-full h-52 md:h-full object-cover"
-                                />
-                            </div>
 
-                            {/* Content */}
-                            <div className="flex-1 p-6 flex flex-col justify-between">
-
-                                <div>
-                                    <p className="text-primary text-sm mb-3">
-                                        {new Date(news.date).toLocaleDateString("en-US", {
-                                            weekday: "long",
-                                            day: "2-digit",
-                                            month: "long",
-                                            year: "numeric",
-                                        })}
-                                        {" | "}
-                                        By {news.author}
-                                    </p>
-
-                                    <h2 className="text-2xl font-semibold text-blue-900 leading-snug">
-                                        {news.title}
-                                    </h2>
-                                </div>
-
-                                <div className="flex items-center gap-6 mt-6">
-                                    <div className="flex items-center gap-2 text-primary">
-                                        <FaEye />
-                                        <span className="text-gray-700">{news.views}</span>
-                                    </div>
-
-                                    <div className="flex items-center gap-2 text-red-500">
-                                        <FaHeart />
-                                        <span className="text-gray-700">{news.likes}</span>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                        </div>
-                    )
-                }
-            </div>
-
-            {/* contact section */}
-            <section className="max-w-7xl mx-auto px-5 py-20">
-
-                <div className="text-center mb-14">
-                    <p className="uppercase tracking-[4px] text-primary font-bold">
-                        GET IN TOUCH
-                    </p>
-
-                    <h2 className="text-5xl font-bold text-blue-900 mt-2">
-                        Contact
-                    </h2>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                    <div className="bg-btn1 rounded-md p-8 text-blue-900 hover:bg-btn2 hover:text-white duration-300">
-                        <FiPhoneCall size={34} />
-                        <h2 className="font-bold text-xl mt-6 mb-5">
-                            EMERGENCY
-                        </h2>
-                        <p>01812589426</p>
-                        <p>01887873792</p>
-                    </div>
-
-                    <div className="bg-btn1 rounded-md p-8 text-blue-900 hover:bg-btn2 hover:text-white duration-300">
-
-                        <FiMapPin size={34} />
-
-                        <h2 className="font-bold text-xl mt-6 mb-5">
-                            LOCATION
-                        </h2>
-
-                        <p>Mirpur</p>
-                        <p>Dhaka, Bangladesh</p>
-
-                    </div>
-
-                    <div className="bg-btn1  duration-300bg-[#BFD2F8] rounded-md p-8 text-blue-900 hover:bg-btn2 hover:text-white duration-300">
-
-                        <FiMail size={34} />
-
-                        <h2 className="font-bold text-xl mt-6 mb-5">
-                            EMAIL
-                        </h2>
-
-                        <p>medinHospital@gmail.com</p>
-                        <p>emergencyMedin@gmail.com</p>
-
-                    </div>
-
-                    {/* Working Hours */}
-                    <div className="bg-btn1  text-blue-900 hover:bg-btn2 hover:text-white duration-300bg-[#BFD2F8] rounded-md p-8   duration-300">
-
-                        <FiClock size={34} />
-
-                        <h2 className="font-bold text-xl mt-6 mb-5">
-                            WORKING HOURS
-                        </h2>
-                        <p>Sat-Fri 09:00-20:00</p>
-                        <p>Sunday Emergency Only</p>
-                    </div>
-
-                </div>
-
-            </section>
 
         </div>
     );

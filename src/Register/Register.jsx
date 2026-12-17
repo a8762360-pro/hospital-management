@@ -49,7 +49,7 @@ const Register = () => {
                     const createdUser = result.user;
                     // createdUser.phoneNumber = number;
                     // setUser(createdUser);
-                    axios.post('http://localhost:3000/users', patientData)
+                    axios.post('https://medinhospital.vercel.app/users', patientData)
                         .then(res => {
                             console.log(res.data);
                             alert("Patient Registered Successfully!");
@@ -89,7 +89,7 @@ const Register = () => {
                 experience,
                 status: "pending"
             };
-            axios.post('http://localhost:3000/doctorSignupRequest', doctorData)
+            axios.post('https://medinhospital.vercel.app/doctorSignupRequest', doctorData)
                 .then(res => {
                     console.log(res.data);
                     alert("Doctor Signup Request Sent Successfully!");

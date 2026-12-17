@@ -24,7 +24,7 @@ const Services = () => {
 
     useEffect(() => {
         axios
-            .get("http://localhost:3000/services")
+            .get("https://medinhospital.vercel.app/services")
             .then((result) => {
                 setServices(result.data);
             })

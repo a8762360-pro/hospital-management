@@ -116,13 +116,19 @@ const NavBar = () => {
 
                         {/* Appointment */}
                         {user?.role === 'patient' && (
-                            <NavLink
-                                to="/appoinment"
-                                className="hidden items-center gap-2 rounded-full bg-btn3 px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 lg:flex"
-                            >
-                                <FaCalendarCheck />
-                                Appointment
-                            </NavLink>
+                           <NavLink
+                           to="/appoinment"
+                           className={({ isActive }) =>
+                            `hidden items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition md:flex ${
+                                isActive
+                                    ? 'border-btn3 bg-btn3 text-white'
+                                    : 'border-white/40 text-white hover:border-btn3 hover:bg-white/10'
+                            }`
+                        }
+                       >
+                           <FaCalendarCheck />
+                           Appointment
+                       </NavLink>
                         )}
 
                         {/* Dashboard */}

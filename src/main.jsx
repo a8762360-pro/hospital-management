@@ -64,7 +64,7 @@ const router = createBrowserRouter([
             {
                 path: "doctorDetails/:id",
                 element: <DoctorDetails></DoctorDetails>,
-                loader: ({ params }) => fetch(`http://localhost:3000/doctors/${params.id}`)
+                loader: ({ params }) => fetch(`https://medinhospital.vercel.app/doctors/${params.id}`)
             },
             {
                 path: "/appoinment",

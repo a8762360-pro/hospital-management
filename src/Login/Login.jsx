@@ -21,7 +21,7 @@ const Login = () => {
 
                 if (role === "doctor") {
                     axios
-                        .get(`http://localhost:3000/doctors/${email}`)
+                        .get(`https://medinhospital.vercel.app/doctors/${email}`)
                         .then((res) => {
                             const dbUser = res.data;
 
@@ -50,7 +50,7 @@ const Login = () => {
 
                 else {
                     axios
-                        .get(`http://localhost:3000/users/${email}`)
+                        .get(`https://medinhospital.vercel.app/users/${email}`)
                         .then((res) => {
                             const dbUser = res.data;
 

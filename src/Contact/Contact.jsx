@@ -15,7 +15,7 @@ const Contact = () => {
         const postMessage = {
             name, email, subject, message
         }
-        axios.post('http://localhost:3000/messages', postMessage)
+        axios.post('https://medinhospital.vercel.app/messages', postMessage)
             .then(data => {
                 console.log(data.data)
             })

@@ -19,13 +19,13 @@ const News = () => {
         : allNews;
 
     useEffect(() => {
-        axios.get("http://localhost:3000/news")
+        axios.get("https://medinhospital.vercel.app/news")
             .then((result) => {
                 setAllNews(Array.isArray(result.data) ? result.data : []);
             })
             .catch((err) => console.error(err));
 
-        axios.get("http://localhost:3000/categories")
+        axios.get("https://medinhospital.vercel.app/categories")
             .then((result) => {
                 setCategories(Array.isArray(result.data) ? result.data : []);
             })
